@@ -53,3 +53,14 @@ From talking to friends using these tools, Opus is better for bigger tasks, thou
 Haiku 5.5 and later are usable, but tend to get stuck in loops rereading files unnecessarily. If told something to the effect of "Stop rereading the files and go ahead with the edits." they do tend to be able to do good work.
 
 While the intelligence of the Anthropic models is excellent, the speed and cost are pretty terrible.
+
+## High Speed Inference
+
+[High-Speed LLM Inference Providers](research/high-speed-llm-inference-providers.md)
+
+- [Fireworks AI](https://fireworks.ai/models)
+- [LithosAI](https://www.lithosai.com/pricing)
+- [Inco Platform](https://platform.inco.ai/models)
+- [Systalyze](https://www.systalyze.com/public-inference)
+- [Morph](https://www.morphllm.com/pricing)
+- [TT-QuietBox](https://tenstorrent.com/hardware/tt-quietbox)
