@@ -30,6 +30,24 @@ One note about Celeris, they offer $5 free to test the model, but it expires rat
 
 I've found that for the way I use these inference providers, any version past Sonnet 5 works very well for most coding tasks.
 
+#### Claude Sonnet 5.5
+
+Built by [Anthropic](https://www.anthropic.com/), Sonnet 5.5 is the best combination of speed and intelligence in their lineup, aimed at well-scoped coding, agent, and enterprise workloads.
+
+- Context window: 1M tokens
+- Inference speed: Fast (Anthropic's comparative latency tier; they don't publish a tokens/sec figure — third-party tests estimate on the order of ~40 tokens/sec)
+- Input: $2 per 1M tokens
+- Output: $10 per 1M tokens
+
+#### Claude Opus 5.5
+
+Anthropic's flagship model for long-running agentic coding and knowledge work, such as multihour autonomous coding agents and large-scale refactoring.
+
+- Context window: 1M tokens
+- Inference speed: Moderate (Anthropic's comparative latency tier; noticeably slower than Sonnet)
+- Input: $4 per 1M tokens
+- Output: $20 per 1M tokens
+
 From talking to friends using these tools, Opus is better for bigger tasks, though there isn't much difference between Opus and Fable/Mythos for creating software. They may actually be worse at coding, though Mythos is excellent at cyber security tasks.
 
 Haiku 5.5 and later are usable, but tend to get stuck in loops rereading files unnecessarily. If told something to the effect of "Stop rereading the files and go ahead with the edits." they do tend to be able to do good work.
