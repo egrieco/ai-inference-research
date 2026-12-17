@@ -56,6 +56,10 @@ While the intelligence of the Anthropic models is excellent, the speed and cost 
 
 ## High Speed Inference
 
+Inference speed makes a dramatic difference in how models can be used and whether they can be used for "live" or exploratory agentic coding, rather than setting slower models on tasks over night.
+
+The two fastest providers are Cerebras and Taalas. Unfortunately, Cerebras currently provides only older models to developers. Hopefully they will expand their offerings in 2027. Taalas was acquired by AMD, and since their approach is to burn the model into an ASIC they will alwasy lag behind other providers. If they are able burn a model with at least the capabilities of Mercury 3/Sonnet 5.5/Opus 5.5 into a chip with 17k tokens per second or even half of that, I think that will be a killer product.
+
 [High-Speed LLM Inference Providers](research/high-speed-llm-inference-providers.md)
 
 - [Fireworks AI](https://fireworks.ai/models)
