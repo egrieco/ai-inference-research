@@ -1,6 +1,6 @@
 # Best Coding Models for Rust
 
-*State of the market as of **mid-December 2026**. This is a fast-moving space — model versions, prices, and benchmark leaderboards change monthly. The rankings below are compiled from independent, public data (Terminal-Bench 4, SWE-bench Pro / Vals, the Vibe Coding Index, LiveCodeBench, and cross-lab evaluations), Rust-specific code benchmarks (SWE-bench Multilingual, HumanEval-Rust, RustEvo2), and vendor documentation. Treat numbers as directional: different labs report on different harnesses and task sets.*
+*State of the market as of **late December 2026**. This is a fast-moving space — model versions, prices, and benchmark leaderboards change monthly. The rankings below are compiled from independent, public data (Terminal-Bench 4, SWE-bench Pro / Vals, the Vibe Coding Index, LiveCodeBench, and cross-lab evaluations), Rust-specific code benchmarks (SWE-bench Multilingual, HumanEval-Rust, RustEvo2), and vendor documentation. Treat numbers as directional: different labs report on different harnesses and task sets.*
 
 ---
 
@@ -28,7 +28,7 @@ Each model below is rated on the axes you asked for:
 | **Cost** | Lowest per-token price, and lowest cost per completed task (a cheap model that fails often ends up expensive). |
 | **Other** | Anything else worth knowing: open weights, local/self-hosted capability, context length, data residency, ecosystem/tooling integration. |
 
-## Top 10 at a glance
+## Top 12 at a glance
 
 | # | Model | Maker | Output $/1M | Standout quality |
 |---|---|---|---|---|
@@ -37,11 +37,13 @@ Each model below is rated on the axes you asked for:
 | 3 | **Gemini 4 Carbon / Neon** | Google | $20 / $15 | Frontier quality at a lower price; huge context |
 | 4 | **Claude Sonnet 5.5** | Anthropic | $10 | Best frontier price/performance daily driver |
 | 5 | **DeepSeek V4.1 Flash / V4 Pro** | DeepSeek | $0.50 / ~$4 | Best open-weight value; #1 algorithms/competitive Rust |
-| 6 | **Kimi K3.1 Pro** | Moonshot AI | $10 (K2.6: $4) | Best open-weight agentic/tool-use; superb cost per task |
-| 7 | **Qwen4 Max / Qwen3.8** | Alibaba (Qwen) | ~$4 | Cheap, huge context, strong Rust + great local 27B option |
-| 8 | **GLM-5.3** | Z.ai | $4.40 | Best quality-to-cost among open weights; strong SWE-bench |
-| 9 | **Grok 4.6 / 4.7** | xAI | $6 | Elite math/reasoning; excellent for algorithmic Rust |
-| 10 | **Mistral Large 4** | Mistral AI | $2.10 | Fast, cheap, open, enterprise/EU-friendly |
+| 6 | **Mistral 5 Flash** | Mistral AI | $0.60 | Open-weight agentic/coding model matching DeepSeek/Qwen/GLM at tiny size; safest refusals |
+| 7 | **Kimi K3.1 Pro** | Moonshot AI | $10 (K2.6: $4) | Best open-weight agentic/tool-use; superb cost per task |
+| 8 | **Qwen4 Max / Qwen3.8** | Alibaba (Qwen) | ~$4 | Cheap, huge context, strong Rust + great local 27B option |
+| 9 | **GLM-5.3** | Z.ai | $4.40 | Best quality-to-cost among open weights; strong SWE-bench |
+| 10 | **Grok 4.6 / 4.7** | xAI | $6 | Elite math/reasoning; excellent for algorithmic Rust |
+| 11 | **Mistral Large 4** | Mistral AI | $2.10 | Fast, cheap, open, enterprise/EU-friendly |
+| 12 | **Mistral 5 Nano** | Mistral AI | $0.30 | Best single-GPU open-weight Rust model; cheapest capable option on this list |
 
 ---
 
@@ -193,7 +195,36 @@ Budget-sensitive teams, self-hosting / data sovereignty, algorithmic and data-st
 
 ---
 
-# 6. Kimi K3.1 Pro — Moonshot AI
+# 6. Mistral 5 Flash — Mistral AI (preview)
+
+**The strongest open-weight newcomer, and the EU favorite for agentic Rust.** Mistral 5 Flash is the larger of the two "NemoChonk" siblings — a 422B-total / 24B-active Mixture-of-Experts model, pre-trained with NVIDIA through the Nemotron Coalition and post-trained by Mistral. It matches the latest DeepSeek/Qwen/GLM open models on intelligence at a fraction of their footprint (and of Mistral Large 4's price), pairs that with the industry's best safety refusals, and ships under an open-weight license — a combination that makes it a leading pick for teams that want frontier-class open weights without Chinese-vendor concerns.
+
+### Criteria
+- **Intelligence: ★★★★☆.** AA Intelligence Index **40.4** (vs 40.6 for DeepSeek V4.1 Flash; above GLM-5.3, and it outperforms every US-built open-weight model at a much smaller parameter count). Strong multi-step reasoning, built explicitly for agentic and extended coding assignments.
+- **Code quality: ★★★★☆.** This is Mistral's dedicated coding/agent model — expected to be its best Rust output to date, with clean, idiomatic generation. Preview-stage polish may still trail Anthropic on subtle lifetime/trait cases.
+- **Speed: ★★★★☆.** Fast serving on Mistral/OpenRouter/vLLM; ships 3-token multi-token-prediction speculative decoding to speed generation.
+- **Efficiency: ★★★★☆.** 1M-token context lets an agent hold a whole Rust workspace; good first-attempt behavior in agentic loops.
+- **Cost: ★★★★★.** **$0.60/1M output** ($0.21/M input, $0.025/M cached) — DeepSeek V4.1 Flash territory, at near-top open-weight quality.
+
+### Benchmark highlights
+- AA Intelligence Index: **40.4** (vs DeepSeek V4.1 Flash 40.6; GLM-5.3 40.1)
+- Artificial Analysis Coding Agent Index v2.1: **43.1** (Mistral "Vibe" harness; vs DeepSeek V4.1 Flash 49.0 in DeepSeek's own harness — different harnesses, so treat as directional)
+- Mistral preliminary Cyber Index v1: **65.0** (vs DeepSeek V4.1 Flash 56.8); refuses 97.7–100% of malicious cyber requests across benchmarks
+- Output: **$0.60/1M**; preview API $0.21/M input · $0.025/M cached
+- Context: **1M tokens**; multimodal (text + images); ~50 languages
+
+### Providers
+- **Mistral platform (La Plateforme) / Le Chat** — first-party; preview live Dec 17, 2026.
+- **OpenRouter** — aggregator access.
+- **Hugging Face** — open weights (Mistral Ecosystem Open-Weight 5 license, a modified MIT), self-host via Mistral's vLLM fork.
+- Hardware: ~8×H100 / 4×H200 / 2×B200 / 2×B300.
+
+### Best for
+Agentic Rust (autonomous multi-file fixes, run-compile-fix loops), extended coding assignments, EU data residency, open-weight deployment, and teams that want DeepSeek-class intelligence with minimal cyber-safety risk.
+
+---
+
+# 7. Kimi K3.1 Pro — Moonshot AI
 
 **Best open-weight agentic coder.** Moonshot's Kimi line is built for tool use and agentic loops, which makes it a natural fit for Rust's compiler-driven workflow. Kimi K2.6 remains a phenomenal value ($4/1M output, ~$0.35 per solved task); the newer K3.1 Pro pushes quality to near-frontier levels while keeping open weights.
 
@@ -223,7 +254,7 @@ Agentic Rust work (autonomous fixing, multi-file edits, tool use), cost-sensitiv
 
 ---
 
-# 7. Qwen4 Max / Qwen3.8 — Alibaba (Qwen)
+# 8. Qwen4 Max / Qwen3.8 — Alibaba (Qwen)
 
 **Cheap, huge context, and the best local option.** Qwen's coding line (including the popular Qwen3-Coder family) is strong, cheap, and Apache-2.0 licensed. **Qwen3.8-27B** is the best Rust model you can run on a single 24 GB GPU — ideal for local, private, offline Rust work.
 
@@ -253,7 +284,7 @@ Local/offline Rust development, budget teams, high-context workloads (huge crate
 
 ---
 
-# 8. GLM-5.3 — Z.ai (Zhipu)
+# 9. GLM-5.3 — Z.ai (Zhipu)
 
 **Best quality-to-cost ratio among open weights.** In independent evaluations (e.g., Faros' 211-task test), GLM-5.x models delivered the best quality per dollar on real engineering work, and GLM-5.3 posts a remarkable 95.4% on SWE-bench (Vals) — the highest open-weight SWE number on this list.
 
@@ -282,7 +313,7 @@ Cost-per-task-obsessed teams, long-context agentic work, open-weight enterprise 
 
 ---
 
-# 9. Grok 4.6 / 4.7 — xAI
+# 10. Grok 4.6 / 4.7 — xAI
 
 **The reasoning and math specialist.** Grok spends heavily on reasoning, and it shows: 95.6% on SWE-bench (Vals) and a very strong record on mathematical/algorithmic benchmarks. For Rust that is algorithm-heavy — graph traversals, complex data structures, performance-critical systems design — Grok is a legitimately great pick. It's also deeply integrated with X and available on xAI's own cloud and via enterprise OEM deals.
 
@@ -310,7 +341,7 @@ Algorithm-heavy Rust, competitive programming, math-intensive systems work, and 
 
 ---
 
-# 10. Mistral Large 4 — Mistral AI
+# 11. Mistral Large 4 — Mistral AI
 
 **The fast, open, EU-friendly finisher.** Mistral Large 4 is quick, cheap, open-weight, and headquartered in Europe — which matters for GDPR/data-residency requirements. It's not the absolute top of the leaderboards, but for everyday Rust completion, review, and moderate agentic work at a fraction of the cost, it's a strong workhorse.
 
@@ -340,18 +371,46 @@ High-volume completion and review, latency-sensitive workflows, EU data residenc
 
 ---
 
+# 12. Mistral 5 Nano — Mistral AI (preview)
+
+**The best single-GPU open-weight Rust model.** Nano is the compact "NemoChonk" — a 95B-total / 7B-active MoE model that runs entirely on one Hopper GPU (H100/H200, ~63 GB MXFP4 checkpoint). Mistral pitches it as the heir to Mistral 7B: frontier-class intelligence at roughly 1/10th the size of an average frontier model, built for high-volume, latency- and cost-sensitive work.
+
+### Criteria
+- **Intelligence: ★★★★☆.** AA Intelligence Index **35.7** — above Claude Haiku 5.5 (~34.6) and far above other compact open models (Qwen3.8 Flash Next 28.2). Remarkable for a model with only 7B active parameters.
+- **Code quality: ★★★★☆.** Handles routine-to-moderate Rust well and iterates efficiently against compiler feedback. Hard borrow-checker/architectural problems still belong to the front-runners, but for a model this size the output is excellent.
+- **Speed: ★★★★★.** Tiny active parameter count means very fast inference — ideal for interactive completion and high-volume agent loops.
+- **Efficiency: ★★★★★.** Excellent token economy and a single-GPU footprint make it one of the cheapest models to run per task.
+- **Cost: ★★★★★.** **$0.30/1M output** ($0.105/M input, $0.0125/M cached) — the cheapest capable open model on this list.
+
+### Benchmark highlights
+- AA Intelligence Index: **35.7** (vs Claude Haiku 5.5 ~34.6; Qwen3.8 Flash Next 28.2)
+- Cyber defense (preliminary, Artificial Analysis Cyber Index): ties the top open-model score on defensive tasks — matching a model **28× its size** — with the industry's highest refusal rates for malicious requests
+- Single NVIDIA Hopper GPU; 1M-token context; trained from scratch on 21T tokens (two-phase curriculum)
+- Output: **$0.30/1M**; preview API $0.105/M input · $0.0125/M cached
+
+### Providers
+- **Mistral platform (La Plateforme) / Le Chat** — first-party.
+- **OpenRouter** — aggregator access.
+- **Hugging Face** — open weights (Mistral Ecosystem Open-Weight 5 license), self-host via Mistral's vLLM fork on one H100/H200.
+
+### Best for
+Cost-sensitive high-volume Rust work, private/offline single-GPU deployments, latency-sensitive interactive completion, and teams wanting a cheap open model with strong safety behavior.
+
+---
+
 # Other criteria & interesting points
 
 - **Rust-specialized fine-tunes exist but don't beat the frontier.** There are open, Rust-tuned models (e.g., Strand-Rust-Coder-14B, built on Qwen-2.5-Coder; RustCoder; various HumanEval-Rust/RustEvo2 fine-tunes). They're great for learning and niche single-shot tasks, but general frontier models still win on real Rust work because they handle the *development loop* (plan → compile → fix), not just code completion.
 - **"Compiles" is the bar, and that changes the game.** Rust's strict compiler turns AI coding into a verifiable loop: a model that reads `cargo check`/`cargo test` errors and iterates will beat a model that writes prettier first-shot code. This is why **agentic harness quality matters as much as model choice** — Claude Code, Codex CLI, Gemini CLI, Cursor, and open-source agents (Aider, OpenCode) can make a good model great.
-- **Speed vs. quality tiers.** For interactive completion and high-volume work, the "Flash/Small/Lite" tiers are the real workhorses: Gemini 3.8 Flash ($3.75/1M, very fast), Claude Haiku 5.5 ($0.50/1M), GPT-6 Luna ($0.50/1M), GLM-5.3 Flash ($0.50/1M), and MiniMax M3.1 Flash. Use them for completion and boilerplate; reserve the top models for hard problems — this "routing" approach typically cuts coding spend 40–50% at equal quality.
+- **Speed vs. quality tiers.** For interactive completion and high-volume work, the "Flash/Small/Lite" tiers are the real workhorses: Gemini 3.8 Flash ($3.75/1M, very fast), Claude Haiku 5.5 ($0.50/1M), GPT-6 Luna ($0.50/1M), GLM-5.3 Flash ($0.50/1M), MiniMax M3.1 Flash, and now **Mistral 5 Nano ($0.30/1M)**. Use them for completion and boilerplate; reserve the top models for hard problems — this "routing" approach typically cuts coding spend 40–50% at equal quality.
 - **Token efficiency is the hidden cost driver.** The cheapest per-token model isn't always the cheapest per task. DeepSeek V4 Pro ($0.10/solved), GLM-5.3 ($0.36/solved), Kimi K2.6 ($0.35/solved), and Qwen3.8 Max ($1.26/solved) all undercut models with higher raw quality because they finish in fewer attempts. Measure **cost per completed task**, not cost per token.
-- **Context length matters for Rust.** Large crates and whole-workspace reasoning reward long contexts. Gemini and the GPT-6 family (~1M tokens), plus Qwen (262K native → 1M), DeepSeek V4 (1M), and Kimi (256K), all let an agent hold an entire repo in memory.
-- **Local / self-hosted privacy tier.** If Rust code can't leave your machine (proprietary kernels, HFT, defense, embedded), the leading options are **DeepSeek V4 Pro** (MIT), **Qwen3.8-27B** (24 GB GPU, Apache 2.0), **GLM-5.x** (open weights), **Kimi K2.x/K3**, and **Mistral Large 4**. All run on standard vLLM/Ollama/llama.cpp stacks.
-- **Caveat on benchmarks.** Vendor-reported numbers (especially on -Bench and SWE-bench) vary by harness. This list leans on independent aggregations (Vals, LiveBench, llmbenchmark, Artificial Analysis) where possible, but always validate on your own Rust codebase and prompts before standardizing.
+- **Context length matters for Rust.** Large crates and whole-workspace reasoning reward long contexts. Gemini and the GPT-6 family (~1M tokens), plus Qwen (262K native → 1M), DeepSeek V4 (1M), Kimi (256K), and **Mistral 5 Nano/Flash (1M)**, all let an agent hold an entire repo in memory.
+- **Local / self-hosted privacy tier.** If Rust code can't leave your machine (proprietary kernels, HFT, defense, embedded), the leading options are **DeepSeek V4 Pro** (MIT), **Qwen3.8-27B** (24 GB GPU, Apache 2.0), **GLM-5.x** (open weights), **Kimi K2.x/K3**, **Mistral Large 4**, and the new **Mistral 5 Nano** (single H100/H200) / **Mistral 5 Flash** (multi-GPU). All run on standard vLLM/Ollama/llama.cpp stacks.
+- **Caveat on benchmarks.** Vendor-reported numbers (especially on -Bench and SWE-bench) vary by harness. This list leans on independent aggregations (Vals, LiveBench, llmbenchmark, Artificial Analysis) where possible, but always validate on your own Rust codebase and prompts before standardizing. **Mistral 5 Nano/Flash numbers are preview figures from Mistral's own model cards and harnesses** (e.g., Flash's 43.1 Coding Agent Index was run in Mistral's "Vibe" harness, vs 49.0 for DeepSeek V4.1 Flash in DeepSeek's own harness); external red teaming and independent Artificial Analysis verification were still pending at launch, so treat them as directional.
 - **The Rust "meme" is real, with a caveat.** "If it compiles, it's correct" is false — but AI-generated Rust that compiles is far more likely to be correct than in dynamically typed languages. The best workflow: let the agent generate, run `cargo test` + `cargo clippy`, and feed failures back. Every top-tier model above is at its best in that loop.
 
 ## Sources
+- Laura (Mistral AI), "Mistral 5: Nano and Flash," mistral.ai/news/mistral-5/ (Dec 17, 2026); Mistral 5 Flash/Nano model cards on Hugging Face; TechCrunch, "Mistral takes aim at China's open AI dominance with two new models" (Dec 17, 2026); WIRED, "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China's" (Dec 17, 2026); SiliconANGLE and The Next Web launch coverage (Dec 17, 2026).
 - LLMBenchmark.ai — Vibe Coding Index & coding leaderboard, read Dec 17, 2026 (benchmarks: Terminal-Bench 4, Vibe Code Bench, SWE-bench/Vals, LiveBench Coding, FrontierCode, WebDev Arena; API prices; cost-per-solved).
 - Vals AI SWE-bench Verified board; LiveBench; Artificial Analysis (throughput/quality aggregations).
 - DataCamp, "Best LLM for Coding in 2026"; CodingFleet, "Best AI Models for Rust Coding" (SWE-bench Multilingual Rust rankings); Faros.ai open-vs-frontier study (GLM/Kimi/Qwen/DeepSeek).
