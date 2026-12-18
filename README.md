@@ -5,6 +5,8 @@ A repo tracking AI inference research e.g. types of models, inference speed, and
 ## Overview
 
 - [Favorite models](favorite-models.md)
+  - [Mistral 5 Flash](https://mistral.ai/news/mistral-5/) — An open-weight agentic coding model balancing frontier intelligence, speed, and cost.
+  - [Mistral 5 Nano](https://mistral.ai/news/mistral-5/) — A compact open-weight model for high-volume, latency- and cost-sensitive workloads.
   - [Mercury 3](https://www.inceptionlabs.ai/) — A fast, cost-effective textual diffusion model from Inception Labs.
   - [Celeris-1 Magnus](https://celeris.ai/celeris-1-magnus) — A fast textual diffusion model with image support.
   - [Claude Sonnet 5.5](https://www.anthropic.com/) — Anthropic’s balance of speed, intelligence, and price for coding and agent workloads.
