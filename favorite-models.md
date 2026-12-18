@@ -1,5 +1,35 @@
 # Favorite Models
 
+## Mistral 5 Flash
+
+[Mistral 5 Flash](https://mistral.ai/news/mistral-5/) is an open-weight mixture-of-experts model built for agentic and coding workloads. It was jointly pretrained with NVIDIA through the Nemotron Coalition and post-trained by Mistral. It is currently in public preview.
+
+- API model ID: `mistral-5-flash`
+- Parameters: 422.1B total, 24.1B active
+- Context window: 1M tokens
+- Maximum output: 256K tokens
+- Input: text and images
+- Output: text
+- Input: $0.21 per 1M tokens ($0.025 per 1M cached input tokens)
+- Output: $0.60 per 1M tokens
+- License: Mistral Ecosystem Open-Weight License
+
+## Mistral 5 Nano
+
+[Mistral 5 Nano](https://mistral.ai/news/mistral-5/) is the smaller, faster member of the Mistral 5 family, designed for high-volume, latency- and cost-sensitive reasoning and agentic tasks. Like Flash, it is an open-weight mixture-of-experts model developed with NVIDIA and is currently in public preview.
+
+- API model ID: `mistral-5-nano`
+- Parameters: 95.2B total, 6.7B active
+- Context window: 1M tokens
+- Maximum output: 256K tokens
+- Input: text and images
+- Output: text
+- Input: $0.105 per 1M tokens ($0.0125 per 1M cached input tokens)
+- Output: $0.30 per 1M tokens
+- License: Mistral Ecosystem Open-Weight License
+
+Both models are available through the Mistral API, OpenRouter, and Mistral Vibe paid plans, and their weights can be downloaded from Hugging Face.
+
 ## Mercury 3
 
 Built by [Inception Labs](https://www.inceptionlabs.ai/), Mercury 3 is a textual diffusion model that represents the sweet spot between, speed, intelligence, and cost.
