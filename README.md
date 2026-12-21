@@ -6,6 +6,15 @@ A repo tracking AI inference research e.g. types of models, inference speed, and
 
 Each section header below links to a file with more detail. A one sentence summary of each item is included below for convenience.
 
+## News and Reviews
+
+- [Simon Willison’s Weblog](https://simonwillison.net/)
+- [ML News](https://mlnews.fyi/): Like [Hacker News](https://news.ycombinator.com/) but specifically for ML things.
+- [Artificial Analysis](https://artificialanalysis.ai/)
+- [LLM Reference](https://www.llmreference.com/)
+- [LLM Rankings by OpenRouter](https://openrouter.ai/rankings)
+
+
 ## [Favorite Models](favorite-models.md)
 
 - [Mistral 5 Flash](https://mistral.ai/news/mistral-5/) — An open-weight agentic coding model balancing frontier intelligence, speed, and cost.
