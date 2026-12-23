@@ -35,7 +35,7 @@ Each section header below links to a file with more detail. A one sentence summa
 - [Morph](https://www.morphllm.com/pricing) — Speculative-decoding endpoints, including a fast code-specific model.
 - [TT-QuietBox](https://tenstorrent.com/hardware/tt-quietbox) — Self-hosted inference powered by Tenstorrent RISC-V/Tensix accelerators.
 
-## [Rust Coding Models](rust-coding-models.md)
+## [Rust Coding Models](rust-coding-models/README.md)
 
 - [Claude Opus 5.5](https://www.anthropic.com/) — Strong agentic planning and idiomatic code for difficult Rust work.
 - [GPT-6.3 Astra](https://platform.openai.com/) — A leading terminal and agentic coding model.
