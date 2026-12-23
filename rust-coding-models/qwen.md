@@ -2,6 +2,23 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Alibaba Group / DAMO Academy (Tongyi Qianwen) — Hangzhou, Zhejiang, **China**. (Sources: https://damo.alibaba.com ; https://www.alibabacloud.com)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| Alibaba Cloud Model Studio / DashScope (first-party) | *Reference, model-level:* AA end-to-end 84 tok/s (Qwen4 Max) | Qwen4 Max (International scope): $1.50 in / $4.50 out per 1M. *Note: this page's Qwen4 Max section elsewhere says ~$4.28/1M output — an unresolved internal inconsistency, flagged not fixed here* | Not published in the sources reviewed |
+
+Other hosted routes (Together, Fireworks, OpenRouter, Groq/Cerebras — ultra-fast serving is vendor-claimed with no published tokens/s, SiliconFlow, Novita) are listed in the Providers sections below; their per-route metrics are not published in the sources reviewed.
+
+**Apps (not inference APIs):** none specifically listed. **Self-hosting:** Yes — Apache 2.0 weights on Hugging Face; Qwen3.8-27B runs locally on a single 24 GB GPU via Ollama/llama.cpp, larger MoE models via vLLM.
+
+**Sources:** https://docs.qwencloud.com/changelog/models ; https://www.alibabacloud.com/help/en/model-studio/qwen4-max ; https://artificialanalysis.ai/models/qwen4-max (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## Qwen4 Max / Qwen3.8 — Alibaba (Qwen)
 
 **Cheap, huge context, and the best local option.** Qwen's coding line (including the popular Qwen3-Coder family) is strong, cheap, and Apache-2.0 licensed. **Qwen3.8-27B** is the best Rust model you can run on a single 24 GB GPU — ideal for local, private, offline Rust work.

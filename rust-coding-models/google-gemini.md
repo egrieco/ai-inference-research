@@ -2,6 +2,23 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Google / Alphabet (Google DeepMind) — Mountain View, California, **United States**. (Sources: https://aistudio.google.com ; Google corporate information)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| Gemini Developer API / AI Studio (first-party, aistudio.google.com) | *Reference, model-level:* AA end-to-end 93 tok/s (4 Carbon), 133 tok/s (4 Neon), 234 tok/s (Helium, xhigh) | Carbon: $4 in / $20 out; Neon: $3 in / $15 out; Helium: $1.50 in / $7.50 out; all 1M context. **Helium is available on a free tier; Carbon/Neon require a paid tier** | Tiered by usage tier (Free–Tier 3) in RPM / TPM / requests-per-day, plus spend-based limits; per-model limits are shown in the AI Studio rate-limit dashboard |
+
+Managed-cloud and aggregator routes (Vertex AI, OpenRouter) are listed in the Providers sections below; their per-route speed, price, and limits are not published in the sources reviewed.
+
+**Apps (not inference APIs):** Gemini Code Assist, Cursor, GitHub Copilot bundle the model. **Self-hosting:** No — Gemini weights are proprietary.
+
+**Sources:** https://aistudio.google.com/docs/pricing ; https://aistudio.google.com/docs/latest-model ; https://ai.google.dev/gemini-api/docs/rate-limits ; https://artificialanalysis.ai/models/gemini-4-carbon ; https://artificialanalysis.ai/models/gemini-4-neon ; https://artificialanalysis.ai/models/gemini-helium (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## Gemini 4 Carbon / Neon — Google
 
 **Frontier quality at a friendlier price.** Google's Gemini 4 line closes the gap to the leaders while undercutting them on price, and it has the giant context window (≈1M tokens) that lets an agent hold an entire Rust workspace in its head. **Carbon** is the premium tier ($20/1M output); **Neon** is nearly as good for less ($15/1M output).

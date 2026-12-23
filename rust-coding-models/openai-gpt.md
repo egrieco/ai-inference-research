@@ -2,6 +2,23 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** OpenAI — San Francisco, California, **United States**. (Source: https://www.linkedin.com/company/openai)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| OpenAI API (first-party, platform.openai.com) | *Reference, model-level:* AA end-to-end 53 tok/s (GPT-6.3 Astra) | GPT-6.3 Astra (Short context): $8 in / $40 out; cached input $0.40; ~1.05M context | Tiered by usage tier — Build: 5,000 RPM / 1M TPM for Astra/Sol/Terra; Launch: 10,000 RPM / 4M TPM; Grow: 15,000 RPM / 40M TPM |
+
+Managed-cloud and aggregator routes (Azure OpenAI / AI Foundry, Amazon Bedrock, OpenRouter) are listed in the Providers sections below; their per-route speed, price, and limits are not published in the sources reviewed.
+
+**Apps (not inference APIs):** Codex CLI / Codex app, GitHub Copilot, Cursor bundle the model. **Self-hosting:** No — GPT weights are proprietary.
+
+**Sources:** https://developers.openai.com/api/docs/models/gpt-6.3-astra ; https://developers.openai.com/api/docs/pricing ; https://platform.openai.com/docs/guides/rate-limits ; https://artificialanalysis.ai/models/gpt-6-3-astra (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## GPT-6.3 Astra — OpenAI
 
 **The best terminal/agentic coder you can buy.** Astra leads the Vibe Coding Index and Terminal-Bench 4 — the benchmarks that most resemble real "make the Rust project build and pass tests" agent loops. If your Rust work is CLI-heavy (which most of it is), this is the model that finishes the job.

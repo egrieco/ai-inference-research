@@ -2,6 +2,24 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Z.AI Co., Ltd. (Zhipu AI / Knowledge Atlas Technology) — Haidian District, Beijing, **China**; listed on HKEX (02513.HK). (Sources: https://zhipuai.cn/en/contact ; https://docs.z.ai)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| Z.ai API / BigModel (first-party) | *Reference, model-level:* AA end-to-end 102 tok/s (GLM 5.4) | GLM 5.4: $1.40 in / $4.40 out (cached $0.26). GLM-5.3: $4.40 out; GLM-5.3 Flash: $0.50 out (may still be sold at the same prices) | Concurrency-based (in-flight requests) per model; exact numbers shown per account at z.ai/manage-apikey/rate-limits (https://docs.z.ai/api-reference/rate-limit) |
+| OpenRouter (aggregator) | *Reference, via this route:* OpenRouter p50 54 tok/s for z-ai/glm-5.4 | Not published in the sources reviewed — OpenRouter retail pricing may differ from first-party list | Not published in the sources reviewed |
+
+Other aggregator routes (Fireworks, Together, SiliconFlow) are listed in the Providers sections below; their per-route metrics are not published in the sources reviewed.
+
+**Apps (not inference APIs):** none specifically listed. **Self-hosting:** Version-dependent — earlier GLM variants were open-weight, but Artificial Analysis currently classifies **GLM 5.4 as proprietary** (weights not available); verify the license for any specific GLM version before planning around self-hosting.
+
+**Sources:** https://docs.z.ai/guides/overview/pricing ; https://docs.z.ai/api-reference/rate-limit ; https://openrouter.ai/z-ai/glm-5.4 ; https://artificialanalysis.ai/models/glm-5-4 (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## GLM-5.3 — Z.ai (Zhipu)
 
 **Best quality-to-cost ratio among open weights.** In independent evaluations (e.g., Faros' 211-task test), GLM-5.x models delivered the best quality per dollar on real engineering work, and GLM-5.3 posts a remarkable 95.4% on SWE-bench (Vals) — the highest open-weight SWE number on this list.

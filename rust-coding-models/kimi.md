@@ -2,6 +2,23 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Beijing Moonshot AI Technology Co., Ltd. — Haidian District, Beijing, **China**. (Sources: https://en.wikipedia.org/wiki/Moonshot_AI ; https://www.kimi.com)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| Moonshot AI / Kimi API (first-party, platform.moonshot.cn) | *Reference, model-level:* AA end-to-end 34 tok/s max (K3.1 Pro); no public speed figure for K3.2 Flash | K3.1 Pro: $2 in / $10 out. K3.2 Flash (announced, **limited public availability**): $0.30 in / $1.20 out (cached $0.006) | Not published in the sources reviewed |
+
+Other hosted routes (Fireworks — official hosting partner, Together, OpenRouter, NVIDIA NIM, SiliconFlow) are listed in the Providers sections below; their per-route metrics are not published in the sources reviewed. Fireworks' "~2× faster than the direct API on K2.x" figure is a vendor claim, not an independent measurement.
+
+**Apps (not inference APIs):** Kimi app / Chat bundles the model. **Self-hosting:** Yes, per version — open weights on Hugging Face (Modified MIT for K2.x; custom license for K3 / K3.1 Pro); verify the license for the exact version on Hugging Face before relying on it.
+
+**Sources:** https://www.kimi.com/en/blog/kimi-k3-2-flash ; https://artificialanalysis.ai/models/kimi-k3-1-pro ; https://artificialanalysis.ai/models/kimi-k3-2-flash (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## Kimi K3.1 Pro — Moonshot AI
 
 **Best open-weight agentic coder.** Moonshot's Kimi line is built for tool use and agentic loops, which makes it a natural fit for Rust's compiler-driven workflow. Kimi K2.6 remains a phenomenal value ($4/1M output, ~$0.35 per solved task); the newer K3.1 Pro pushes quality to near-frontier levels while keeping open weights.

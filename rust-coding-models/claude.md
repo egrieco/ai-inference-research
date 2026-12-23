@@ -2,6 +2,23 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Anthropic, PBC — San Francisco, California, **United States**. (Sources: https://www.linkedin.com/company/anthropicresearch ; https://platform.claude.com)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| Anthropic API (first-party, platform.claude.com) | *Reference, model-level:* AA end-to-end 129 tok/s (Opus 5.6), 169 tok/s (Sonnet 5.6) | Opus 5.6: $4 in / $20 out; Sonnet 5.6: $2 in / $10 out (95% cache discount); 1M context | Tiered by usage tier — Start tier: 4,000 RPM / 2M input / 400K output tokens per minute for Opus 5.6 & Sonnet 5.6; monthly spend caps $500 (Start) / $1,000 (Build) / $200,000 (Scale) |
+
+Managed-cloud and aggregator routes (AWS Bedrock, Vertex AI, Azure AI Foundry, OpenRouter) are listed in the Providers sections below; their per-route speed, price, and limits are not published in the sources reviewed.
+
+**Apps (not inference APIs):** Claude Code, Cursor, GitHub Copilot, Zed, and others bundle the model. **Self-hosting:** No — Claude weights are proprietary.
+
+**Sources:** https://platform.claude.com/docs/en/models/overview ; https://platform.claude.com/docs/en/api/rate-limits ; https://artificialanalysis.ai/models/claude-opus-5-6 ; https://artificialanalysis.ai/models/claude-sonnet-5-6 (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## Claude Opus 5.5 — Anthropic
 
 **The default answer for serious Rust work.** Opus is Anthropic's flagship and consistently tops composite intelligence and agentic-coding indexes. For Rust specifically — where a single bad lifetime decision compounds across a crate — the extra planning and reasoning capacity pays for itself.

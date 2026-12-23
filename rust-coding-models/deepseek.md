@@ -2,6 +2,24 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Hangzhou DeepSeek AI — Hangzhou, Zhejiang, **China** (owned by the High-Flyer hedge fund). (Sources: https://en.wikipedia.org/wiki/DeepSeek_(company) ; https://api-docs.deepseek.com)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| DeepSeek API (first-party, platform.deepseek.com) | *Reference, model-level:* AA end-to-end 223 tok/s (V4.1 Flash 1214) | V4.1 Flash 1214 — **off-peak:** $0.15 in / $0.60 out (cached $0.003); **peak:** $0.30 in / $1.20 out (cached $0.006). V4 Pro: $1.32 in / $3.96 out | Account-level concurrency: **2500** for deepseek-flash, **500** for deepseek-v4-pro (HTTP 429 beyond the limit) |
+| OpenRouter (aggregator) | *Reference, via this route:* OpenRouter p50 156 tok/s for deepseek-v4.1-flash-1214 | Not published in the sources reviewed — OpenRouter retail pricing may differ from first-party peak/off-peak list | Not published in the sources reviewed |
+
+Other aggregator/managed routes (Fireworks, Together, NVIDIA NIM, SiliconFlow, Novita, Hyperbolic) are listed in the Providers sections below; their per-route metrics are not published in the sources reviewed.
+
+**Apps (not inference APIs):** none specifically listed. **Self-hosting:** Yes — MIT-licensed open weights on Hugging Face; run with vLLM, SGLang, Ollama, or llama.cpp.
+
+**Sources:** https://api-docs.deepseek.com/quick_start/pricing/ ; https://api-docs.deepseek.com/quick_start/rate_limit ; https://api-docs.deepseek.com/updates/ ; https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214 ; https://artificialanalysis.ai/models/deepseek-v4-1-flash (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## DeepSeek V4.1 Flash / V4 Pro — DeepSeek
 
 **The open-weight value king, and the Rust-algorithm champion.** DeepSeek is the strongest open-weights lab, and the V4 line is startlingly good for the price. **V4.1 Flash** is the cheapest capable frontier-class model on this list ($0.50/1M output) and the **V4 Pro** is the global #1 on algorithm/competitive benchmarks (LiveCodeBench 96.4% on the Vals board) — which is exactly the kind of reasoning Rust data-structure and systems work demands. Both are MIT-licensed and self-hostable.

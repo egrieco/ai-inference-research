@@ -2,6 +2,23 @@
 
 [← Back to the Rust coding models overview](README.md)
 
+## Company country and inference providers
+
+**Training company:** Mistral AI SAS — Paris, **France** (registered office 15 rue des Halles, 75001 Paris). (Sources: https://mistral.ai/legal ; https://annuaire-entreprises.data.gouv.fr)
+
+| Provider / route | Speed | USD price per 1M input / output | Limits |
+|---|---|---|---|
+| Mistral API / La Plateforme (first-party, console.mistral.ai) | *Reference, model-level:* AA end-to-end 286 tok/s (5 Nano), 141 tok/s (5 Flash), 112 tok/s (Large 4) | Preview (Dec 17, 2026) — 5 Nano: $0.105 in / $0.30 out (cached $0.0125); 5 Flash: $0.21 in / $0.60 out (cached $0.025); Large 4: $0.70 in / $2.10 out; all 1M context | Per-workspace tiered limits (requests per second + tokens per minute/month); a restrictive free API tier exists; current limits shown at console.mistral.ai/limits |
+
+Managed-cloud and aggregator routes (Azure AI Foundry, Bedrock, Vertex AI, Snowflake Cortex, OpenRouter, Together, Fireworks) are listed in the Providers sections below; their per-route metrics are not published in the sources reviewed.
+
+**Apps (not inference APIs):** Le Chat (first-party consumer app) bundles the model. **Self-hosting:** Yes, per model — 5 Flash / 5 Nano under the Mistral Ecosystem Open-Weight 5 license; Large 4 under Apache 2.0 (open weights on Hugging Face).
+
+**Sources:** https://mistral.ai/news/mistral-5/ ; https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview ; https://docs.mistral.ai/deployment/laplateforme/tier ; https://artificialanalysis.ai/models/mistral-5-0-nano ; https://artificialanalysis.ai/models/mistral-5-0-flash ; https://artificialanalysis.ai/models/mistral-large-4 (all accessed Dec 2026).
+
+*Reference speed figures are model-level Artificial Analysis end-to-end or OpenRouter p50 measurements (dynamic; accessed Dec 2026) and do not prove performance on any specific endpoint unless the source identifies that endpoint. "Not published in the sources reviewed" = no figure was found in the specific sources listed here; nothing is estimated.*
+
+
 ## Mistral 5 Flash — Mistral AI (preview)
 
 **The strongest open-weight newcomer, and the EU favorite for agentic Rust.** Mistral 5 Flash is the larger of the two "NemoChonk" siblings — a 422B-total / 24B-active Mixture-of-Experts model, pre-trained with NVIDIA through the Nemotron Coalition and post-trained by Mistral. It matches the latest DeepSeek/Qwen/GLM open models on intelligence at a fraction of their footprint (and of Mistral Large 4's price), pairs that with the industry's best safety refusals, and ships under an open-weight license — a combination that makes it a leading pick for teams that want frontier-class open weights without Chinese-vendor concerns.
