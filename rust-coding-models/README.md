@@ -28,25 +28,6 @@ Each model below is rated on the axes you asked for:
 | **Cost** | Lowest per-token price, and lowest cost per completed task (a cheap model that fails often ends up expensive). |
 | **Other** | Anything else worth knowing: open weights, local/self-hosted capability, context length, data residency, ecosystem/tooling integration. |
 
-## Original top 12 at a glance
-
-*This is the original shortlist retained from the previous guide, not a newly verified ranking. The additional December 2026 comparison appears below; figures from different sources and harnesses should not be treated as directly comparable.*
-
-| # | Model | Maker | Output $/1M | Standout quality |
-|---|---|---|---|---|
-| 1 | **Claude Opus 5.5** | Anthropic | $20 | Best overall intelligence & agentic planning for hard Rust work |
-| 2 | **GPT-6.3 Astra** | OpenAI | $40 | #1 on terminal/agentic coding; superb for Rust CLI & migrations |
-| 3 | **Gemini 4 Carbon / Neon** | Google | $20 / $15 | Frontier quality at a lower price; huge context |
-| 4 | **Claude Sonnet 5.5** | Anthropic | $10 | Best frontier price/performance daily driver |
-| 5 | **DeepSeek V4.1 Flash / V4 Pro** | DeepSeek | $0.50 / ~$4 | Best open-weight value; #1 algorithms/competitive Rust |
-| 6 | **Mistral 5 Flash** | Mistral AI | $0.60 | Open-weight agentic/coding model matching DeepSeek/Qwen/GLM at tiny size; safest refusals |
-| 7 | **Kimi K3.1 Pro** | Moonshot AI | $10 (K2.6: $4) | Best open-weight agentic/tool-use; superb cost per task |
-| 8 | **Qwen4 Max / Qwen3.8** | Alibaba (Qwen) | ~$4 | Cheap, huge context, strong Rust + great local 27B option |
-| 9 | **GLM-5.3** | Z.ai | $4.40 | Best quality-to-cost among open weights; strong SWE-bench |
-| 10 | **Grok 4.6 / 4.7** | xAI | $6 | Elite math/reasoning; excellent for algorithmic Rust |
-| 11 | **Mistral Large 4** | Mistral AI | $2.10 | Fast, cheap, open, enterprise/EU-friendly |
-| 12 | **Mistral 5 Nano** | Mistral AI | $0.30 | Best single-GPU open-weight Rust model; cheapest capable option on this list |
-
 ## Model details index
 
 Every model in the original document and every model added in the December 2026 comparison is linked here. Family pages contain the detailed criteria, benchmark highlights, providers, and best-for guidance.
@@ -69,6 +50,36 @@ Every model in the original document and every model added in the December 2026 
 | Motif 3 | [Motif 3](motif.md) |
 
 ## December 2026 model comparison
+
+### Original top 12 at a glance
+
+*This is the original shortlist retained from the previous guide, not a newly verified ranking. The additional December 2026 comparison appears below; figures from different sources and harnesses should not be treated as directly comparable.*
+
+| # | Model | Maker | Output $/1M | Standout quality |
+|---|---|---|---|---|
+| 1 | **Claude Opus 5.5** | Anthropic | $20 | Best overall intelligence & agentic planning for hard Rust work |
+| 2 | **GPT-6.3 Astra** | OpenAI | $40 | #1 on terminal/agentic coding; superb for Rust CLI & migrations |
+| 3 | **Gemini 4 Carbon / Neon** | Google | $20 / $15 | Frontier quality at a lower price; huge context |
+| 4 | **Claude Sonnet 5.5** | Anthropic | $10 | Best frontier price/performance daily driver |
+| 5 | **DeepSeek V4.1 Flash / V4 Pro** | DeepSeek | $0.50 / ~$4 | Best open-weight value; #1 algorithms/competitive Rust |
+| 6 | **Mistral 5 Flash** | Mistral AI | $0.60 | Open-weight agentic/coding model matching DeepSeek/Qwen/GLM at tiny size; safest refusals |
+| 7 | **Kimi K3.1 Pro** | Moonshot AI | $10 (K2.6: $4) | Best open-weight agentic/tool-use; superb cost per task |
+| 8 | **Qwen4 Max / Qwen3.8** | Alibaba (Qwen) | ~$4 | Cheap, huge context, strong Rust + great local 27B option |
+| 9 | **GLM-5.3** | Z.ai | $4.40 | Best quality-to-cost among open weights; strong SWE-bench |
+| 10 | **Grok 4.6 / 4.7** | xAI | $6 | Elite math/reasoning; excellent for algorithmic Rust |
+| 11 | **Mistral Large 4** | Mistral AI | $2.10 | Fast, cheap, open, enterprise/EU-friendly |
+| 12 | **Mistral 5 Nano** | Mistral AI | $0.30 | Best single-GPU open-weight Rust model; cheapest capable option on this list |
+
+### Model lifecycle notes (December 2026)
+
+- **Clearly superseded entries** (per vendor documentation; all models below remain listed, none removed):
+  - **Claude Opus 5.5 / Sonnet 5.5** → superseded by **Claude Opus 5.6 / Sonnet 5.6** (released Dec 21, 2026, same $20/$10 output pricing).
+  - **DeepSeek V4.1 Flash (unversioned/base)** → superseded by checkpoint **V4.1-Flash-1214** (Dec 14, 2026); `deepseek-flash` now serves 1214. **DeepSeek V4 Pro** is being phased out: from Sept 14, 2026 `deepseek-v4-pro` requests route to V4.1-Flash at Flash rates until V4.1-Pro launches (not yet shipped as of mid-Dec 2026).
+  - **Kimi K3 (July 2026) / K2.6** → superseded by **K3.1 Pro** (Oct 24, 2026), **K3.2 Flash** (Dec 22, 2026), and **K2.7 Code** / K2.8 Preview.
+  - **Qwen3.8 family (flagship tier)** → superseded by **Qwen4 Max** (GA Nov 16, 2026; qwen4-max-preview retired Nov 25, 2026). The Qwen3.8-27B local model remains available.
+  - **GLM-5.3** → superseded by **GLM 5.4** (Nov 23, 2026), Z.ai's new flagship; GLM-5.3-Flash remains a featured model.
+  - **Grok 4.6** → superseded by **Grok 4.7** (Sep 21, 2026), xAI's current flagship.
+- **Mercury 3 (Inception Labs) deactivation:** the official Mercury API wind-down notice states the API is fully available **through December 28, 2026**; after that date API requests stop being served and platform/data access ends. Source: https://docs.inceptionlabs.ai/support/wind-down
 
 ### Standard USD pricing and blended cost
 
@@ -168,5 +179,6 @@ DeepSeek is the value/speed choice; test Kimi and MiniMax on hard tasks; conside
 - Kimi K3.2 Flash: https://www.kimi.com/en/blog/kimi-k3-2-flash
 - DeepSeek pricing: https://api-docs.deepseek.com/quick_start/pricing/
 - GLM pricing: https://docs.z.ai/guides/overview/pricing
+- Mercury 3 (Inception Labs) API wind-down: https://docs.inceptionlabs.ai/support/wind-down
 - Artificial Analysis model pages: https://artificialanalysis.ai/models/subq-savant-1-5 ; https://artificialanalysis.ai/models/minimax-m4 ; https://artificialanalysis.ai/models/kimi-k3-2-flash ; https://artificialanalysis.ai/models/deepseek-v4-1-flash ; https://artificialanalysis.ai/models/glm-5-4 ; https://artificialanalysis.ai/models/motif-3
 - OpenRouter: https://openrouter.ai/subquadratic/subq-savant-1.5 ; https://openrouter.ai/minimax/minimax-m4 ; https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214 ; https://openrouter.ai/z-ai/glm-5.4
