@@ -50,6 +50,29 @@ Every model in the original document and every model added in the comparison is 
 
 Mercury 3 (Inception Labs) has no detail page; see the wind-down note in [Model Comparison](#model-comparison).
 
+## Company country and hosted inference providers
+
+*Country of origin = the country of the training company's base (legal HQ, with nuance noted where relevant). Hosted inference routes are summarized here; provider-by-provider speed, price, and caps details live on the family pages linked below. **Provider choice affects throughput (tokens/second), input/output pricing, and caps/rate limits** — e.g., aggregator retail pricing can differ from first-party list price, and rate limits vary by provider and tier. Speed figures are measured differently across sources (Artificial Analysis end-to-end vs OpenRouter p50) and are dynamic; where a metric is not published or no independent figure was located, it is marked "Not published" / "Unavailable" / "Unknown" and is **not estimated**.*
+
+| Model family | Training company | Country of origin | Hosted inference routes (summary) | Details |
+|---|---|---|---|---|
+| Claude | Anthropic, PBC | United States | First-party Anthropic API; OpenRouter | [Claude family](claude.md) |
+| OpenAI GPT | OpenAI | United States | First-party OpenAI API; OpenRouter | [OpenAI GPT family](openai-gpt.md) |
+| Google Gemini | Google / Alphabet (DeepMind) | United States | First-party Google AI Studio / Gemini API; OpenRouter | [Google Gemini family](google-gemini.md) |
+| DeepSeek | Hangzhou DeepSeek AI | China | First-party DeepSeek API; OpenRouter, Fireworks, Together, SiliconFlow, Novita, Hyperbolic | [DeepSeek family](deepseek.md) |
+| Mistral | Mistral AI SAS | France | First-party La Plateforme; OpenRouter, Together, Fireworks | [Mistral family](mistral.md) |
+| Kimi | Beijing Moonshot AI | China | First-party Kimi/Moonshot API; OpenRouter, Fireworks, Together, SiliconFlow | [Kimi family](kimi.md) |
+| Qwen | Alibaba Group / DAMO Academy | China | First-party Alibaba Cloud Model Studio; OpenRouter, Together, Fireworks, Groq, Cerebras, SiliconFlow, Novita | [Qwen family](qwen.md) |
+| GLM | Z.AI Co., Ltd. (Zhipu) | China | First-party Z.ai API; OpenRouter, Fireworks, Together, SiliconFlow | [GLM family](glm.md) |
+| Grok | xAI / SpaceXAI | United States | First-party xAI API; OpenRouter | [Grok family](grok.md) |
+| SubQ Savant | Subquadratic, Inc. | United States | First-party SubQ API; OpenRouter | [SubQ Savant 1.5](subq-savant.md) |
+| INTELLECT | Prime Intellect, Inc. | United States | First-party Prime Intellect API; OpenRouter | [INTELLECT-4](intellect.md) |
+| MiniMax M4 | MiniMax Group Inc. | Cayman Islands / China | First-party MiniMax platform API; OpenRouter | [MiniMax M4](minimax.md) |
+| Motif 3 | Motif Technologies | South Korea | No first-party API; OpenRouter / KT only | [Motif 3](motif.md) |
+| Mercury 3 (winding down) | Inception Labs | United States | First-party Inception API only, fully available through December 28, 2026 (see wind-down note) | [Model Comparison](#model-comparison) |
+
+**Country nuance notes:** MiniMax Group Inc. is incorporated in the Cayman Islands (listed parent) while its headquarters and principal place of business are in Shanghai, China. Prime Intellect is US-incorporated (San Francisco) but was German-founded and trains on globally distributed GPUs. Subquadratic is US-headquartered (San Francisco) with a workforce distributed across the US, UK, and UAE. xAI was acquired by SpaceX in 2026 and rebranded SpaceXAI (US entity, principal place of business Austin, Texas); "xAI" naming in older docs is historical.
+
 ## Model Comparison
 
 *Last updated: December 2026.*
@@ -64,26 +87,26 @@ These are the active models considered in this comparison; inclusion is not an e
 
 Prices are USD per 1M tokens: input / cached input / output. **AA 7:2:1 blended combined** is calculated as `0.7 cached + 0.2 input + 0.1 output`; it is a comparison calculation, not a provider quote. Where a cached-input price is not published, the blended value is Artificial Analysis's own calculation. SubQ's temporary 50% launch-discount row is shown separately.
 
-| Model | Original rank / current standout quality | Input $/1M | Cached $/1M | Output $/1M | AA 7:2:1 blended combined $/1M |
-|---|---|---:|---:|---:|---:|
-| SubQ Savant 1.5 | — | .10 | .01 | .50 | .077 |
-| SubQ Savant 1.5 (temporary 50% launch discount) | — | .05 | .005 | .25 | .0385 |
-| INTELLECT-4 | — | .10 | .01 | .40 | .067 |
-| MiniMax M4 | — | .80 | .05 | 3.10 | .505 |
-| Mistral 5 Nano (open weights) | #12 — lowest output price and AA cost per task; single-GPU open-weight option, with modest independent coding scores | .10 | Not published (88% cache discount) | .30 | .0597 |
-| DeepSeek V4.1 Flash 1214 — off-peak (open weights, MIT) | #5 — best open-weight value; fast, cheap per task | .15 | .003 | .60 | .092 |
-| DeepSeek V4.1 Flash 1214 — peak (open weights, MIT) | #5 — best open-weight value; fast, cheap per task | .30 | .006 | 1.20 | .184 |
-| Mistral 5 Flash (open weights) | #6 — low-cost open-weight agentic/coding option; independent coding scores trail DeepSeek 1214 | .21 | Not published (88% cache discount) | .60 | .12 |
-| Kimi K3.2 Flash (proprietary per AA; announced pricing, limited public availability) | — | .30 | .006 | 1.20 | .184 |
-| Kimi K3.1 Pro (open weights, license restrictions) | #7 — best open-weight agentic/tool-use; strong independent coding scores | 2.00 | Not published (90% cache discount) | 10.00 | 1.54 |
-| Motif 3 (OpenRouter/KT, not first-party) | — | .30 | .06 | 1.20 | .222 |
-| Mistral Large 4 (open weights) | #11 — open weights with EU-friendly hosting; weak independent coding scores at its price | .70 | Not published (90% cache discount) | 2.10 | .40 |
-| Qwen4 Max (proprietary per AA) | #8 — lower-priced hosted flagship; the open-weight local option is Qwen3.8-27B (Apache 2.0), still active | 1.50 | Not published (95% cache discount) | 4.50 | .80 |
-| GLM 5.4 (proprietary per AA) | #9 — Z.ai's current flagship; published evidence does not support the old "best quality-to-cost among open weights" claim | 1.40 | .26 | 4.40 | .902 |
-| Gemini Helium (proprietary; released Dec 18, 2026) | — — newer high-volume coding option to evaluate; 1M context | 1.50 | .075 | 7.50 | 1.10 |
-| Gemini 4 Neon (proprietary) | #3 — frontier quality at a lower output price than the non-preferred reference vendors; huge context | 3.00 | .15 | 15.00 | 2.21 |
-| Gemini 4 Carbon (proprietary) | #3 — frontier quality at a lower output price than the non-preferred reference vendors; huge context | 4.00 | .20 | 20.00 | 2.94 |
-| Mercury 3 (Inception Labs) — winding down | — | Unavailable | Unavailable | Unavailable | Unavailable |
+| Model | Country of origin | Original rank / current standout quality | Input $/1M | Cached $/1M | Output $/1M | AA 7:2:1 blended combined $/1M |
+|---|---|---|---:|---:|---:|---:|
+| SubQ Savant 1.5 | United States | — | .10 | .01 | .50 | .077 |
+| SubQ Savant 1.5 (temporary 50% launch discount) | United States | — | .05 | .005 | .25 | .0385 |
+| INTELLECT-4 | United States | — | .10 | .01 | .40 | .067 |
+| MiniMax M4 | Cayman Islands / China | — | .80 | .05 | 3.10 | .505 |
+| Mistral 5 Nano (open weights) | France | #12 — lowest output price and AA cost per task; single-GPU open-weight option, with modest independent coding scores | .10 | Not published (88% cache discount) | .30 | .0597 |
+| DeepSeek V4.1 Flash 1214 — off-peak (open weights, MIT) | China | #5 — best open-weight value; fast, cheap per task | .15 | .003 | .60 | .092 |
+| DeepSeek V4.1 Flash 1214 — peak (open weights, MIT) | China | #5 — best open-weight value; fast, cheap per task | .30 | .006 | 1.20 | .184 |
+| Mistral 5 Flash (open weights) | France | #6 — low-cost open-weight agentic/coding option; independent coding scores trail DeepSeek 1214 | .21 | Not published (88% cache discount) | .60 | .12 |
+| Kimi K3.2 Flash (proprietary per AA; announced pricing, limited public availability) | China | — | .30 | .006 | 1.20 | .184 |
+| Kimi K3.1 Pro (open weights, license restrictions) | China | #7 — best open-weight agentic/tool-use; strong independent coding scores | 2.00 | Not published (90% cache discount) | 10.00 | 1.54 |
+| Motif 3 (OpenRouter/KT, not first-party) | South Korea | — | .30 | .06 | 1.20 | .222 |
+| Mistral Large 4 (open weights) | France | #11 — open weights with EU-friendly hosting; weak independent coding scores at its price | .70 | Not published (90% cache discount) | 2.10 | .40 |
+| Qwen4 Max (proprietary per AA) | China | #8 — lower-priced hosted flagship; the open-weight local option is Qwen3.8-27B (Apache 2.0), still active | 1.50 | Not published (95% cache discount) | 4.50 | .80 |
+| GLM 5.4 (proprietary per AA) | China | #9 — Z.ai's current flagship; published evidence does not support the old "best quality-to-cost among open weights" claim | 1.40 | .26 | 4.40 | .902 |
+| Gemini Helium (proprietary; released Dec 18, 2026) | United States | — — newer high-volume coding option to evaluate; 1M context | 1.50 | .075 | 7.50 | 1.10 |
+| Gemini 4 Neon (proprietary) | United States | #3 — frontier quality at a lower output price than the non-preferred reference vendors; huge context | 3.00 | .15 | 15.00 | 2.21 |
+| Gemini 4 Carbon (proprietary) | United States | #3 — frontier quality at a lower output price than the non-preferred reference vendors; huge context | 4.00 | .20 | 20.00 | 2.94 |
+| Mercury 3 (Inception Labs) — winding down | United States | — | Unavailable | Unavailable | Unavailable | Unavailable |
 
 > **Mercury 3 (Inception Labs) — winding down:** the vendor's official notice states the Mercury API remains **fully available through December 28, 2026**. After that date you will no longer have access to the service or to any data submitted to it — API requests stop being served and platform/data access ends. It is **not** yet deactivated and is **not** a superseded model. Vendor-available context: 1M tokens. No independent Artificial Analysis metrics were located for Mercury 3. Source: https://docs.inceptionlabs.ai/support/wind-down
 
@@ -158,12 +181,12 @@ Kimi's vendor warns about overexplaining/overthinking at Max. High verbosity rai
 
 **These vendors are not preferred due to concerns about their leadership's ethics and corporate conduct. They are included for benchmark and pricing reference, not as recommendations.** Anthropic (Claude Opus 5.6 / Sonnet 5.6), OpenAI (GPT-6.3 Astra), and xAI (Grok 4.7) appear here only; they are not part of the practical recommendations above or below.
 
-| Original rank | Model (vendor) | Input $/1M (cache discount) | Output $/1M | AA Intelligence Index v5.1 | Terminal-Bench 4.1 | FrontierCode-AA 2.0 | Speed | Context | AA cost per index task | Updated standout / assessment |
-|---|---|---:|---:|---:|---:|---:|---|---:|---:|---|
-| #1 | Claude Opus 5.6 (Anthropic) | $4.00 (95% cache discount) | $20 | 65 (#1/72) | 73.2% | 50.9% | 129 tok/s | 1M | $11.56 | Top AA intelligence and coding scores; the original "best overall intelligence & agentic planning" claim holds on AA metrics for the 5.6 version. But it is slow and very verbose (~199K output tokens/task, $11.56/task), and "best idiomatic Rust" is a harness-specific claim, not an independent measurement. |
-| #2 | GPT-6.3 Astra (OpenAI) | $8.00 (95% cache discount) | $40 | 61 (#4/72) | 66.2% | 48.4% | 53 tok/s | 1M | $8.06 | The original "#1 on terminal/agentic coding" claim comes from the LLMBenchmark Vibe Coding Index / Terminal-Bench 4 harness; on AA's independent Terminal-Bench 4.1 it is 66.2%, behind Claude Opus 5.6 (73.2%) and Kimi K3.1 Pro (68.2%). Very expensive per task. |
-| #4 | Claude Sonnet 5.6 (Anthropic) | $2.00 (95% cache discount) | $10 | 59 (#6/72) | 62.6% | 48.9% | 169 tok/s | 1M | $7.89 | Best price/performance within Anthropic's lineup at $10 output; strong independent coding benchmarks. |
-| #10 | Grok 4.7 (xAI) | $2.00 (75% cache discount) | $6 | 34 (xhigh) | 24.2% | 28.9% | 66 tok/s | 500K | $14.89 | The original "elite math/reasoning; excellent for algorithmic Rust" claim is not supported by independent coding benchmarks (Terminal-Bench 4.1 24.2%); it has the highest AA cost per index task in this reference set, and its context is 500K, not 1M. |
+| Original rank | Model (vendor) | Country of origin | Input $/1M (cache discount) | Output $/1M | AA Intelligence Index v5.1 | Terminal-Bench 4.1 | FrontierCode-AA 2.0 | Speed | Context | AA cost per index task | Updated standout / assessment |
+|---|---|---|---:|---:|---:|---:|---:|---|---:|---|---|
+| #1 | Claude Opus 5.6 (Anthropic) | United States | $4.00 (95% cache discount) | $20 | 65 (#1/72) | 73.2% | 50.9% | 129 tok/s | 1M | $11.56 | Top AA intelligence and coding scores; the original "best overall intelligence & agentic planning" claim holds on AA metrics for the 5.6 version. But it is slow and very verbose (~199K output tokens/task, $11.56/task), and "best idiomatic Rust" is a harness-specific claim, not an independent measurement. |
+| #2 | GPT-6.3 Astra (OpenAI) | United States | $8.00 (95% cache discount) | $40 | 61 (#4/72) | 66.2% | 48.4% | 53 tok/s | 1M | $8.06 | The original "#1 on terminal/agentic coding" claim comes from the LLMBenchmark Vibe Coding Index / Terminal-Bench 4 harness; on AA's independent Terminal-Bench 4.1 it is 66.2%, behind Claude Opus 5.6 (73.2%) and Kimi K3.1 Pro (68.2%). Very expensive per task. |
+| #4 | Claude Sonnet 5.6 (Anthropic) | United States | $2.00 (95% cache discount) | $10 | 59 (#6/72) | 62.6% | 48.9% | 169 tok/s | 1M | $7.89 | Best price/performance within Anthropic's lineup at $10 output; strong independent coding benchmarks. |
+| #10 | Grok 4.7 (xAI) | United States | $2.00 (75% cache discount) | $6 | 34 (xhigh) | 24.2% | 28.9% | 66 tok/s | 500K | $14.89 | The original "elite math/reasoning; excellent for algorithmic Rust" claim is not supported by independent coding benchmarks (Terminal-Bench 4.1 24.2%); it has the highest AA cost per index task in this reference set, and its context is 500K, not 1M. |
 
 In the non-preferred table, `(#n/72)` is the model's AA Intelligence Index rank among 72 evaluated models; effort-level notation is explained above.
 
@@ -208,6 +231,7 @@ DeepSeek V4.1 Flash 1214 is the value/speed choice (open weights, MIT, $0.97 AA 
 - **The Rust "meme" is real, with a caveat.** "If it compiles, it's correct" is false — but AI-generated Rust that compiles is far more likely to be correct than in dynamically typed languages. The best workflow: let the agent generate, run `cargo test` + `cargo clippy`, and feed failures back. Every top-tier model above is at its best in that loop.
 
 ## Sources
+- Corporate / country-of-origin sources (accessed Dec 2026): Anthropic — https://www.linkedin.com/company/anthropicresearch ; OpenAI — https://www.linkedin.com/company/openai ; Mistral AI — https://mistral.ai/legal ; DeepSeek — https://en.wikipedia.org/wiki/DeepSeek_(company) ; Moonshot AI — https://en.wikipedia.org/wiki/Moonshot_AI ; Alibaba/DAMO Academy — https://damo.alibaba.com ; Z.AI (Zhipu) — https://zhipuai.cn/en/contact ; SpaceXAI (xAI) — https://en.wikipedia.org/wiki/SpaceXAI ; Subquadratic — https://subq.ai/about ; Prime Intellect — https://en.wikipedia.org/wiki/Prime_Intellect ; MiniMax Group — https://ir.minimax.io/corporate-information/company-profile ; Motif Technologies — https://www.motiftech.io ; Inception Labs — https://inceptionlabs.ai/docs/terms-of-use
 - Laura (Mistral AI), "Mistral 5: Nano and Flash," mistral.ai/news/mistral-5/ (Dec 17, 2026); Mistral 5 Flash/Nano model cards on Hugging Face; TechCrunch, "Mistral takes aim at China's open AI dominance with two new models" (Dec 17, 2026); WIRED, "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China's" (Dec 17, 2026); SiliconANGLE and The Next Web launch coverage (Dec 17, 2026).
 - LLMBenchmark.ai — Vibe Coding Index & coding leaderboard, read Dec 17, 2026 (benchmarks: Terminal-Bench 4, Vibe Code Bench, SWE-bench/Vals, LiveBench Coding, FrontierCode, WebDev Arena; API prices; cost-per-solved).
 - Vals AI SWE-bench Verified board; LiveBench; Artificial Analysis (throughput/quality aggregations).
